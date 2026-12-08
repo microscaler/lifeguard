@@ -1693,7 +1693,7 @@ dependencies = [
  "parking_lot 0.13.0",
  "rustversion",
  "smallvec",
- "socket2",
+ "socket2 0.6.5",
  "windows-sys 0.101.0",
 ]
 
@@ -1715,7 +1715,7 @@ dependencies = [
 [[package]]
 name = "may_postgres"
 version = "0.1.0"
-source = "git+https://github.com/microscaler/may_postgres.git?tag=v0.1.4#ed58f7ca4cbeba996a2b6ef5cf43d056d5861e30"
+source = "git+https://github.com/microscaler/may_postgres.git?tag=v0.1.2#1597e47a24649f1d34b25206cf4cb2c120873aa4"
 dependencies = [
  "byteorder",
  "bytes",
@@ -1730,8 +1730,8 @@ dependencies = [
  "rustls",
  "rustls-pemfile",
  "smallvec",
- "socket2",
- "spin 0.12.3",
+ "socket2 0.5.10",
+ "spin",
 ]
 
 [[package]]
@@ -1815,7 +1815,7 @@ dependencies = [
  "httparse",
  "memchr",
  "mime",
- "spin 0.9.8",
+ "spin",
  "version_check",
 ]
 
@@ -2337,7 +2337,7 @@ dependencies = [
  "percent-encoding",
  "ryu",
  "sha1_smol",
- "socket2",
+ "socket2 0.6.5",
  "url",
  "xxhash-rust",
 ]
@@ -2714,6 +2714,16 @@ checksum = "3244542535d5de959d90ec55d1b5ff0fd2bb7b1310223907d5f11932847f7b59"
 
 [[package]]
 name = "socket2"
+version = "0.5.10"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e22376abed350d73dd1cd119b57ffccad95b4e585a7cda43e286245ce23c0678"
+dependencies = [
+ "libc",
+ "windows-sys 0.52.0",
+]
+
+[[package]]
+name = "socket2"
 version = "0.6.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c3d1e2c7f27f8d4cb10542a02c49005dbd6e93095799d6f3be745fae9f8fedd4"
@@ -2727,12 +2737,6 @@ name = "spin"
 version = "0.9.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6980e8d7511241f8acf4aebddbb1ff938df5eebe98691418c4468d0b72a96a67"
-
-[[package]]
-name = "spin"
-version = "0.12.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0134f9043ed38b087ac4f7d4af44c79e2c9e5094421fe3164f435ce585953b10"
 dependencies = [
  "lock_api 0.4.14",
 ]
