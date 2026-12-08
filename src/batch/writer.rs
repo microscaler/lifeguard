@@ -256,7 +256,11 @@ impl<R: Send + 'static> BatchWriter<R> {
                 }
                 Some(limit) => {
                     let deadline = Instant::now() + limit;
-                    while !h.is_done() && Instant::now() < deadline {
+                    // `is_done` is deprecated for `is_finished` since may 0.3.53; kept so this crate still builds on an
+                    // earlier may (sesame-idam pins a fork rev from before it). Switch once every consumer is on 0.3.53.
+                    #[allow(deprecated)]
+                    let done = || h.is_done();
+                    while !done() && Instant::now() < deadline {
                         may::coroutine::sleep(Duration::from_millis(5));
                     }
                 }
