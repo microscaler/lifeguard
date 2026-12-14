@@ -62,7 +62,7 @@ jobs:
           key: cargo-${{ runner.os }}-${{ hashFiles('**/Cargo.lock') }}
 
       - name: Start CI stack (Postgres primary + replica + Redis)
-        uses: hoverkraft-tech/compose-action@b659c744ee9bed25aea2307c017ad849bd104433 # v3.2.0
+        uses: hoverkraft-tech/compose-action@a11583f8f7c6a024b6092da4a36014dc1b086505 # v3.2.3
         with:
           compose-file: .github/docker/docker-compose.yml
           up-flags: -d --wait
@@ -197,7 +197,7 @@ jobs:
           key: cargo-perf-idam-${{ runner.os }}-${{ hashFiles('examples/perf-idam/Cargo.lock') }}
 
       - name: Start CI stack (Postgres primary + replica + Redis)
-        uses: hoverkraft-tech/compose-action@b659c744ee9bed25aea2307c017ad849bd104433 # v3.2.0
+        uses: hoverkraft-tech/compose-action@a11583f8f7c6a024b6092da4a36014dc1b086505 # v3.2.3
         with:
           compose-file: .github/docker/docker-compose.yml
           up-flags: -d --wait
